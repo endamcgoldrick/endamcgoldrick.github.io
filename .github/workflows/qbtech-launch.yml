@@ -1,0 +1,39 @@
+name: Qbtech launch
+# One-off: merges the qbtech-launch branch into main on 11 Jan 2027, then deletes itself.
+on:
+  schedule:
+    - cron: '0 6 11 1 *'   # 06:00 UTC, 07:00 in Stockholm
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test the merge without pushing
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge the draft into main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin qbtech-launch
+          git merge --no-ff origin/qbtech-launch -m "Go live: Digital Workplace Specialist at Qbtech"
+          git rm -q .github/workflows/qbtech-launch.yml
+          git commit -q -m "Remove the one-off launch workflow"
+          git log --oneline -4
+          git diff --stat HEAD~2 HEAD
+      - name: Publish
+        if: github.event_name == 'schedule' || inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin main
+          git push origin --delete qbtech-launch
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request skipped; the push should trigger it"
