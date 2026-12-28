@@ -91,6 +91,16 @@ img{display:block;max-width:100%;height:auto}
 .stop.on circle{fill:var(--ink)}
 .stop.sthlm circle{fill:var(--accent)}
 .stop.sthlm.on circle{fill:var(--accent);stroke-width:7}
+/* phones draw the map at about half size, so its lettering is set larger there */
+@media (max-width:560px){
+  .stop text{font-size:30px;stroke-width:7px}
+  .route .country{font-size:20px;letter-spacing:.04em}
+  .route .sea{display:none}
+  /* keep Amsterdam, Sweden and Denmark clear of the route line */
+  .stop[data-i="2"] text{transform:translate(12px,54px)}
+  .route .country:nth-of-type(4){transform:translateX(-46px)}
+  .route .country:nth-of-type(5){transform:translateX(-30px)}
+}
 .readout{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:18px;min-height:96px;align-items:baseline}
 .readout .yrs{font-weight:800;font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .readout .what{font-weight:700;font-size:19px}
@@ -177,7 +187,7 @@ section{padding-top:var(--gap)}
 footer .art{overflow:hidden;max-height:200px}
 footer .art img{width:100%;min-width:900px;mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer .art img{filter:invert(1);mix-blend-mode:screen}}
-footer .name{font-weight:800;font-size:clamp(3rem,11.6vw,12rem);letter-spacing:-.06em;line-height:.8;margin:24px 0 0 -.04em;white-space:nowrap}
+footer .name{font-weight:800;font-size:clamp(2rem,11.6vw,12rem);letter-spacing:-.06em;line-height:.8;margin:24px 0 0 -.04em;white-space:nowrap}
 footer .small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:28px;color:var(--soft);font-size:15px}
 
 /* motion: content is visible without script */
